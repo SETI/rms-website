@@ -1,3 +1,15 @@
+{% comment %}
+  Pages whose front matter sets "press_release: true" give href and src
+  relative to site.press_releases_url (e.g. "pages/PIA00xxx/PIA00014.html").
+  Other pages keep the old behavior: href as given, src under site.assets_url.
+{% endcomment %}
+{% if page.press_release %}
+    {% assign href_prefix = site.press_releases_url %}
+    {% assign src_prefix = site.press_releases_url %}
+{% else %}
+    {% assign href_prefix = '' %}
+    {% assign src_prefix = site.assets_url %}
+{% endif %}
 <gallery class="image-gallery">
     {% for image in image_table %}
          <gallery-object>
@@ -8,8 +20,8 @@
             {% endif %}
             <figure class="{{ class }}">
             {% if image.href %}
-                <a href="{{ image.href }}" target="_blank" rel="noopener noreferrer">
-                    <img src="{{ site.assets_url }}{{ image.src }}" alt="{{ image.alt }}" />
+                <a href="{{ href_prefix }}{{ image.href }}" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ src_prefix }}{{ image.src }}" alt="{{ image.alt }}" />
                 </a>
             {% else %}
                 <a href="{{ site.opus_url }}{{ page.opus_share }}{{ image.filename | downcase }}" target="_blank" rel="noopener noreferrer">
