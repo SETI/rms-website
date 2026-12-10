@@ -25,20 +25,25 @@ const BASEURL = {{ site.baseurl | jsonify }};
             );
         },
 
+        // The request loading the form, while it is in flight; null otherwise.
+        pendingLoad: null,
+
         open:function(){
+            // A second click while the form is loading would otherwise append
+            // a second form.
             if (
-            $("#feedback-form").length
+            $("#feedback-form").length || Feedback.pendingLoad
             ){
                 return;
             }
 
-            $.get(`${BASEURL}/feedback/feedback.html`,
-                function(html) {
+            Feedback.pendingLoad = $.get({
+                url: `${BASEURL}/feedback/feedback.html`,
+                // The page using the widget may have global ajax handlers
+                // written for its own requests; they are not told about this one.
+                global: false,
+                success: function(html) {
                     $("body").append(html);
-
-                    $("input[name=location]")
-                        .val(
-                            window.location.href);
 
                     $(".feedback-close").click(Feedback.close);
                     $("#feedback-modal").click(function(e){
@@ -46,10 +51,16 @@ const BASEURL = {{ site.baseurl | jsonify }};
                     });
 
                     $("#feedback-form").on("submit", Feedback.submit);
-
+                }
             }).fail(function(jqXHR, textStatus, errorThrown) {
+                // close() aborts a load in flight; that is not a failure.
+                if (textStatus === 'abort') {
+                    return;
+                }
                 console.error('Failed to load feedback form:', textStatus, errorThrown);
                 alert('Unable to load feedback form. Please try again later.');
+            }).always(function() {
+                Feedback.pendingLoad = null;
             });
          },
 
@@ -57,6 +68,11 @@ const BASEURL = {{ site.baseurl | jsonify }};
         close:function(e){
             if(e){
                 e.preventDefault();
+            }
+
+            // Closing before the form arrives cancels it, so it never appears.
+            if (Feedback.pendingLoad) {
+                Feedback.pendingLoad.abort();
             }
 
             $("#feedback-modal")
@@ -67,6 +83,10 @@ const BASEURL = {{ site.baseurl | jsonify }};
             event.preventDefault();
 
             const submittedForm = event.currentTarget;
+            // The page the reader is on when they send, which can differ from
+            // the one where they opened the form.
+            $(submittedForm).find("input[name=location]")
+                .val(window.location.href);
             const formData = new FormData($(submittedForm)[0]);
             const encodedBody = new URLSearchParams(formData).toString();
 
@@ -97,10 +117,11 @@ const BASEURL = {{ site.baseurl | jsonify }};
                 console.error('Submission failed:', error.message);
                 $(".feedback-error").remove();
 
+                // The message can be the server's response body, so it is
+                // inserted as text, never as markup.
                 $(".feedback-body").prepend(
-                    '<div class="feedback-error">' +
-                            (error.message || 'Unable to send feedback.') +
-                    '</div>'
+                    $('<div class="feedback-error">')
+                        .text(error.message || 'Unable to send feedback.')
                 );
             }
         }
