@@ -1,7 +1,7 @@
 var config = {
 	host: "https://pds.nasa.gov",	// Email Server Host
 	feedback: {
-		header: "Ring-Moon Systems Feedback and Support",
+		header: "Ring-Moon Systems Node Feedback and Support",
 		feedbackType: "Comment,Question,Problem/Bug,Kudos,Other",
 		additionalLinks: [
             {
