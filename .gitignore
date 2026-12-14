@@ -85,3 +85,15 @@ website/.jekyll-cache/
 website/.jekyll-metadata
 
 website/news/
+
+website/_config.local.yml
+
+website/assets/static/
+
+website/press_releases/
+
+config-file.yaml
+
+website/crawl.log
+
+website/report.txt

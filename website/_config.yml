@@ -14,6 +14,7 @@ assets_url: "//pds-rings.seti.org/"
 pds4_url: "//pds-rings.seti.org/pds4/"
 tools_url: "//pds-rings.seti.org/tools/"
 rms-annex_url: "//pds-rings.seti.org/rms-annex/"
+press_releases_url: "//pds-rings.seti.org/press_releases/"
 
 # Build settings
 markdown: kramdown
