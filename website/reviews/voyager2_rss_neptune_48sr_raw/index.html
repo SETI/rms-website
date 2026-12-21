@@ -126,7 +126,7 @@ The software listing is intended as documentation; there is no expectation that 
 programs and subroutines would run in arbitrary environments.
 
 <p>
-<em> Note: This information is provided in the bundle's readme.txt </em>
+<em> Note: This information is adapted from the bundle's readme.txt </em>
 
 </p>
 
@@ -301,6 +301,10 @@ The labels in this bundle use four versions of the PDS4 Information Model. The b
 
 <li><b>Products with LIDs from other bundles</b></br>
 Validate does not flag this, but 14 of the 114 products in this bundle carry logical identifiers belonging to other bundles. In addition to the products listed above, the geometry collection (<code>collection_geometry.xml</code>, <code>nh0001a.xml</code>, <code>nh0001b.xml</code>) and the documents <code>morabito_1990a.xml</code>, <code>rasma_err.xml</code>, <code>rasma_sis.xml</code>, <code>rsc-11-9-appendix.xml</code> and <code>vg2nrsops.xml</code> carry LIDs from <code>voyager2_rss_neptune_49xr_raw</code>.
+</li>
+
+<li><b>Figures in the document collection</b></br>
+The 44 figures for the Operations Plan (<code>ops_fig*.tif</code>, part of the <code>vg2nrsops</code> product) sit at the top level of the document collection alongside the documents. It is recommended to put all the figures under a <code>figures/</code> subdirectory inside the document collection (with the <code>vg2nrsops.xml</code> label updated to give that directory for each figure).
 </li>
 
 <li>Minor issue &ndash; typos in readme.txt: "<b>equipent</b>" and "converted to <b>a ASCII tables</b>".</li>
