@@ -54,7 +54,29 @@ __Note:__ Before doing step 3 putting that rsync on repeat, make sure you've don
 To run a simple DEBUG envinroment on windows:
 You will need 2 shell windows:
 1) cd website
-   jekyll build --watch
+   jekyll build --watch --config _config.yml,_config.local.yml
 
 2) cd website\_site
    python -m http.server 4000   <or whatever socket you prefer>
+
+__About _config.local.yml:__ This file holds your personal, local-only settings so you
+don't have to edit `_config.yml` while testing. Jekyll reads the files listed in `--config`
+from left to right, and any setting in a later file overrides the same setting in an
+earlier one, so values in `_config.local.yml` win over `_config.yml`.
+
+The file is listed in `.gitignore` and is never committed. Create it yourself in the
+`website` directory before running the build command above (the build will fail if a
+file named in `--config` doesn't exist). For example:
+
+    # website/_config.local.yml - local testing only, not committed
+    baseurl: ""
+    assets_url: "/assets/static/"               # serve assets from a local copy
+    press_releases_url: "/press_releases/"      # serve press releases from a local copy
+
+    # Optional: build only the section you're working on (see the exclude
+    # examples in _config.yml). A second "exclude:" line replaces the first,
+    # so keep everything on one line.
+    # exclude: [rpx, roses, ringocc, ...]
+
+The local folders used above (`website/assets/static/` and `website/press_releases/`) are
+also in `.gitignore`.
