@@ -1,0 +1,328 @@
+<html>
+<head>
+<title>PDS4 Data Peer Review</title>
+   <style>
+        /* Styling for directory tree */
+        .directory-tree {
+            font-family: monospace;
+            white-space: pre;
+            line-height: 0.6;
+        }
+        .directory-tree ul {
+            list-style-type: none;
+            padding-left: 15px;
+            margin: 0;
+            margin-bottom: -10px;
+        }
+        .directory-tree li::before {
+            content: "|__ ";
+            margin-top:0px;
+        }
+        .directory-tree li {
+            position: relative;
+            margin-bottom: -10px;
+        }
+        .directory-tree li:last-child::before {
+            content: "|__ ";
+            #margin-bottom:-20px;
+        }
+        .directory-tree li > ul::before {
+            #content: "|";
+            position: absolute;
+            left: -10px;
+            #top: -5px;
+            bottom: 0px;
+            #border-left: 1px solid #000;
+            margin-bottom:10px;
+        }
+        /* Reducing the space between nested li elements */
+        .directory-tree li > ul > li >ul {
+        margin-top: -15px; /* Adjust this value as needed */
+        }
+        .description {
+            color: #555;
+            margin-left: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body
+bgcolor="#ffffff"
+>
+
+<h1>Raw Radio Science Data from the Voyager 2 Radio Occultation at Neptune, collected at Usuda Tracking Station using DSN equipment</h1>
+Review facilitated by the Ring-Moon Systems Node of NASA PDS: Mia Mace, Matt Tiscareno<br>
+December, 2026
+</br>
+<br>The data provider is Richard A. Simpson.</br>
+
+<h3>Background</h3>
+<p>
+This bundle contains raw radio occultation open-loop data collected using
+the Usuda Tracking Station 64-m receiving antenna (Japan) on August 25, 1989.
+The antenna (DSS-48) captured S-band (13 cm wavelength) transmissions in
+right circular polarization from Voyager 2 during its encounter with Neptune
+and Neptune's satellite Triton.
+
+<p>
+The data include samples from the S-band receiver during occultations by the
+Neptunian rings/arcs, ionosphere, and neutral atmosphere and during the
+occultation by Triton and its very tenuous ionosphere.  Also included are
+calibration measurements collected within a few hours of the Neptune and
+Triton observations.
+
+<p>
+The data were collected using equipment provided by NASA's Deep Space Network.
+46 original binary data tapes (known as Original Data Records, or ODRs)
+were delivered to the Voyager Radio Science Team in a format specified
+by the DSN RSC-11-9 Software Interface Specification (SIS) (version dated
+March 1, 1982). A separate bundle, <a href="/reviews/voyager2_rss_neptune_iodr_raw/">voyager2_rss_neptune_iodr_raw</a>,
+contains data collected at Usuda using equipment provided by the Japan
+Aerospace Exploration Agency (JAXA) and the Institute of Space and
+Astronautical Science (ISAS).
+
+<p>
+Each original ODR tape forms the basis for a PDS4 product in the bundle.
+The binary file is the first part of the product; but the binary data
+are in an archaic binary format, so they have been converted to ASCII
+tables for easier reading. Future users may prefer to work with the ASCII
+files rather than the original binary file. There are separate files for
+the receiver samples and record headers. In addition there is a separate
+ASCII file with field titles for the ASCII record headers. Each product
+also includes a detached PDS4 label file written in XML.
+
+<p>
+Each *.tab file has been processed to give a 'browse' product &ndash; a figure
+in JPEG format providing a snapshot of tape content and data quality.
+Each figure contains a histogram of data sample values, a line drawing of
+average sample power versus time, a waterfall plot of time-averaged power
+spectra, and labeling information.
+
+<p>
+Also included in the bundle are reconstructions of the spacecraft
+high-gain antenna (HGA) pointing, which was offset during the Neptune
+atmospheric occultation to compensate for refraction.  The HGA pointing
+reconstruction (geometry/nh0001a.tab and geometry/nh0001b.dat) is
+included primarily for historical interest.  Receiver tuning data
+(included in the ODR header), estimated frequency of the spacecraft
+ultrastable oscillator (USO), and geometry data (from NAIF) allow
+calculation of the exact received frequency at the ground station.
+
+<p>
+The document collection includes:
+<ul>
+<li>a description of the Voyager mission (mission-paper.pdf)</li>
+<li>a SIS for the archive bundle (sis_vgr_rs.pdf, sis_vgr_rs.docx)</li>
+<li>a SIS for the original binary receiver files (dsn_rsc-11-9p.1982-03-01.pdf, rsc-11-9-appendix.pdf)</li>
+<li>an example of unpacking the binary data (rsc-11-9p_unpack.pdf, rsc-11-9p_unpack.docx, with example data in ul0305a.dat/.hdr/.tab/.txt)</li>
+<li>a description of the HGA pointing reconstruction procedure and an estimation of its errors (rasma_sis.pdf, rasma_err.pdf)</li>
+<li>the radio science Operations Plan for the Neptune encounter (vg2nrsops.pdf, vg2nrsops.docx, vg2nrsops.txt, with figures in ops_fig*.tif)</li>
+<li>the Experimenter's Data Processing Handbook (morabito_1990a.pdf)</li>
+<li>a description of the Usuda radio science signal flow (signal_flow.pdf)</li>
+<li>a listing of selected software used to process the data (software.txt)</li>
+</ul>
+The software listing is intended as documentation; there is no expectation that the
+programs and subroutines would run in arbitrary environments.
+
+<p>
+<em> Note: This information is adapted from the bundle's readme.txt </em>
+
+</p>
+
+<h3>Data Bundle</h3>
+
+<p><b>The complete peer review bundle (voyager2_rss_neptune_48sr_raw.tar.gz) is online <a href="/review-data/voyager2_rss_neptune_48sr_raw">here</a>. Also provided are the checksum manifest and validation report; these latter two files are primarily for reviewers concerned with PDS4-compliance (see instructions below).</b>
+
+<p><b>Reviewers should begin by reading the readme.txt file (top level of the bundle). The Software Interface Specification (SIS) is included in the document collection and provides detailed descriptions of the archive bundle.</b>
+
+
+<p>The directory structure of the PDS4 bundle is illustrated below:
+    <div class="directory-tree">
+        <ul>
+            <li>voyager2_rss_neptune_48sr_raw/
+                <ul>
+                    <li>readme.txt <span class="description">High-level overview of data set</span></li>
+                    <li>bundle_voyager2_rss_neptune_48sr_raw.xml<span class="description">Label for bundle, describing members of the bundle and references etc</span></li>
+                    <li>browse/<span class="description">Directory containing browse products (images)</span>
+                        <ul>
+                            <li>collection_browse.csv <span class="description">List of browse product LIDVIDs (logical identifier with version ID), with first column designating whether it is a primary (P) or secondary (S) member</span></li>
+                            <li>collection_browse.xml <span class="description">Label for the associated collection file</span></li>
+                            <li>vg2n_48sr_1989237t*.jpg <span class="description">Quick-look figures of each data file: sample histogram, average power versus time, and waterfall plot of power spectra</span></li>
+                            <li>vg2n_48sr_1989237t*.xml <span class="description">Labels for associated browse products</span></li>
+                        </ul>
+                    </li>
+                    <li>calib/<span class="description">Directory containing estimates of USO frequency for Vgr 1 &amp; 2</span>
+                        <ul>
+                            <li>collection_calib.csv<span class="description">List of calibration product LIDVIDs, with first column designating whether it is a primary or secondary member</span></li>
+                            <li>collection_calib.xml<span class="description">Label for the associated collection file</span></li>
+                            <li>vgr_uso.txt<span class="description">Text file containing the USO frequency estimates for Vgr 1, 2</span></li>
+                            <li>vgr_uso.xml<span class="description">Label for Vgr 1, 2 USO frequency estimates</span></li>
+                        </ul>
+                   </li>
+                   <li>context/<span class="description">Directory containing context information related to the archive; such as spacecraft, instruments, targets etc.</span>
+                        <ul>
+                            <li>collection_context.csv<span class="description">List of context product LIDs, with first column designating whether it is a primary or secondary member</span></li>
+                            <li>collection_context.xml<span class="description">Label for the associated collection file</span></li>
+                        </ul>
+                    </li>
+                    <li>data/<span class="description">Directory containing open-loop receiver raw data acquired at Usuda (DSS-48) during the Vgr 2 Neptune encounter</span>
+                        <ul>
+                            <li>collection_data.csv<span class="description">List of data product LIDs, with first column designating whether it is a primary or secondary member</span></li>
+                            <li>collection_data.xml<span class="description">Label for the associated collection file</span></li>
+                            <li>vg2n_48sr_1989237t*.dat<span class="description">Original ODR files (Unisys binary, RSC-11-9 format)</span></li>
+                            <li>vg2n_48sr_1989237t*.hdr<span class="description">Record headers (ASCII)</span></li>
+                            <li>vg2n_48sr_1989237t*.txt<span class="description">Field titles for the associated header file (ASCII)</span></li>
+                            <li>vg2n_48sr_1989237t*.tab<span class="description">S-band voltage samples (ASCII)</span></li>
+                            <li>vg2n_48sr_1989237t*.xml<span class="description">Labels for the associated data files</span></li>
+                        </ul>
+                    </li>
+                   <li>document/<span class="description">Directory containing mission description, archive SIS, RSC-11-9 SIS and unpacking guide, HGA reconstruction documentation, signal flow, Operations Plan, and software listing</span>
+                        <ul>
+                            <li>collection_document.csv<span class="description">List of members of the document collection, with first column designating whether it is a primary or secondary member</span></li>
+                            <li>collection_document.xml<span class="description">Label for the associated collection file</span></li>
+                            <li>*.docx/*.pdf/*.txt <span class="description">Documents</span></li>
+                            <li>ops_fig*.tif <span class="description">Figures for the Operations Plan</span></li>
+                            <li>ul0305a.dat/.hdr/.tab/.txt <span class="description">Example Voyager 2 DSS-49 X-band RCP Uranus open-loop raw data</span></li>
+                            <li>*.xml <span class="description">Labels for the associated document products</span></li>
+                        </ul>
+                    </li>
+                    <li>geometry/<span class="description">Directory containing the (non-SPICE) reconstruction of high-gain antenna pointing during the Vgr 2 Neptune encounter</span>
+                        <ul>
+                            <li>collection_geometry.csv <span class="description">List of members of the geometry collection, with first column designating whether it is a primary or secondary member</span></li>
+                            <li>collection_geometry.xml<span class="description">Label for the associated collection file</span></li>
+                            <li>nh0001a.tab<span class="description">HGA limbtrack maneuver reconstruction (ASCII)</span></li>
+                            <li>nh0001b.dat<span class="description">HGA limbtrack maneuver reconstruction (binary)</span></li>
+                            <li>nh0001?.xml<span class="description">Labels for the associated geometry files</span></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+<h3>Instructions for Reviewers</h3>
+<p>
+Here are guidelines and some information to help you produce an effective review with a reasonable level of effort.
+</p>
+
+All reviewers must address two general areas:
+<ul>
+<li> Scientific merit of data (are these the proper data to be archived?),
+<li> Usability of the data (appropriate formats; completeness of data set, including ancillary data; comprehensive documentation).
+</ul>
+
+Furthermore, if you are one of the panel members with a direct affiliation with the PDS, please also address a third general area:
+<ul>
+<li> Compliance with PDS4 Standards.
+</ul>
+If you are <b>not</b> one of the panel members with a direct affiliation with the PDS, then you do <b>not</b> need to address compliance with PDS4 standards. Rather, you should focus on the data (including ancillary data) and documentation.
+<p>
+While it is not realistic for you to analyze every data file, please check enough to convince yourself of the quality and consistency of the data and of any errors that you encounter.
+</p>
+<p>
+Please also evaluate the documentation provided in individual table labels, and referenced journal articles. Much of the information contained in the referenced articles is not duplicated in the data sets.
+</p>
+<p>
+Questions for reviewers to address are:
+<ul>
+<li> Documentation:
+<ul>
+<li> Does the documentation explain the data and how they were produced?
+<li> Does the documentation explain how to use the data?
+<li> Is the documentation (including referenced journal articles) sufficient to ensure the data will be intelligible to a scientist 10, 20, or 50 years in the future?
+</ul>
+<li> Data:
+<ul>
+<li> Are you able to manipulate and plot the data, interpret columns into tables, and understand the context and relationships of the data products?
+<li> Are there any concerns about the creation/generation, calibration (if appropriate), or general usability of the data? 
+<li> Is the archive design suitable (is the directory tree structured in a reasonable way)?
+</ul>
+</ul>
+The review panel submits written reviews by email and then, if the RMS Node thinks it is necessary, participates in a teleconference (date TBD) to discuss the reviews, including strengths and weaknesses of the data set. Specific shortcomings and errors will be identified as "liens" &ndash; questions about or requests for change &ndash;  which will need to be corrected. The review panel is responsible for making a recommendation on whether:
+<ul>
+<li> The bundle/s passed peer review and can be archived, once a set of panel identified liens have been resolved.
+<li> The material did not pass peer review, and must undergo an incremental (delta) review in certain specified areas.
+<li> The material did not pass peer review, and must undergo another full peer review.
+<li> The material did not pass peer review, and does not merit a second peer review.
+</ul>
+
+<p>
+In addition to an overall recommendation, the RMS Node will compile a list of liens in the archive design or sample products/bundle. The liens must be resolved before the associated data set can be archived.
+</p>
+
+<p></p> 
+
+<h3>Known Issues</h3>
+
+RMS has run Validate v5.0.0 on the bundle, full report available <a href="/review-data/voyager2_rss_neptune_48sr_raw">here</a>.
+</br>
+</br>
+<code>
+Summary: <br/>
+
+ &nbsp;&nbsp;  114 product(s) </br>
+ &nbsp;&nbsp;  0 error(s) </br>
+ &nbsp;&nbsp;  10 warning(s) </br>
+
+  Product Validation Summary: </br>
+ &nbsp;&nbsp;    114        product(s) passed </br>
+ &nbsp;&nbsp;    0          product(s) failed </br>
+ &nbsp;&nbsp;    0          product(s) skipped </br>
+ &nbsp;&nbsp;    114        product(s) total </br>
+
+  Referential Integrity Check Summary:</br>
+ &nbsp;&nbsp;    114        check(s) passed </br>
+ &nbsp;&nbsp;    0          check(s) failed </br>
+ &nbsp;&nbsp;    0          check(s) skipped </br>
+ &nbsp;&nbsp;    114        check(s) total </br>
+
+  Message Types: </br>
+ &nbsp;&nbsp;    1            warning.integrity.pds4_version_mismatch </br>
+ &nbsp;&nbsp;    9            warning.label.context_ref_mismatch
+
+</code>
+
+<ul>
+<li><b>9 <code>warning.label.context_ref_mismatch</code></b></br>
+&nbsp;Value: 'Equipment' Expected one of: '[Spacecraft]'</br>
+These refer to Voyager 2 (and, in the USO frequency estimates, Voyager 1) being described as 'Equipment' rather than 'Spacecraft'. This is because the spacecraft is the 'target' of spacecraft engineering 'observations'. That is, the onboard engineering system is monitoring the status of the spacecraft. So, even though Voyager 2 is participating in observations of Neptune, the engineering system doesn't know that; its target is the spacecraft itself.
+<!-- TODO (RMS): The Saturn page said "RMS is submitting an SCR to discuss dual use context products for discussion within DDWG and CCB (in-prep)." Add the current status of that SCR here if relevant. -->
+</li>
+
+<li><b>1 <code>warning.integrity.pds4_version_mismatch</code></b></br>
+The labels in this bundle use four versions of the PDS4 Information Model. The bundle's own products use version 1.24.0.0; the other versions come from products reused from elsewhere in PDS:
+<ul>
+<li>1.16.0.0: <code>calib/collection_calib.xml</code> and <code>calib/vgr_uso.xml</code> (LIDs from <code>voyager1_rss_jupiter_raw</code>)</li>
+<li>1.21.0.0: <code>document/dsn_rsc-11-9p.1982-03-01.xml</code>, <code>document/rsc-11-9p_unpack.xml</code> and <code>document/ul0305a.xml</code> (LIDs from <code>radiosci.documentation</code>)</li>
+<li>1.26.0.0: <code>document/mission-paper.xml</code> (LID from <code>urn:nasa:pds:voyager:document-voyager</code>)</li>
+</ul>
+</li>
+
+<li><b>Figures in the document collection</b></br>
+The 44 figures for the Operations Plan (<code>ops_fig*.tif</code>, part of the <code>vg2nrsops</code> product) sit at the top level of the document collection alongside the documents. It is recommended to put all the figures under a <code>figures/</code> subdirectory inside the document collection (with the <code>vg2nrsops.xml</code> label updated to give that directory for each figure).
+</li>
+
+<li>Minor issue &ndash; typos in readme.txt: "<b>equipent</b>" and "converted to <b>a ASCII tables</b>".</li>
+
+<li><b>Products with LIDs from other bundles</b></br>
+This is not an error, and Validate does not flag it, but 14 of the 114 products in this bundle carry logical identifiers belonging to other bundles. In addition to the products listed under the version mismatch warning above, the geometry collection (<code>collection_geometry.xml</code>, <code>nh0001a.xml</code>, <code>nh0001b.xml</code>) and the documents <code>morabito_1990a.xml</code>, <code>rasma_err.xml</code>, <code>rasma_sis.xml</code>, <code>rsc-11-9-appendix.xml</code> and <code>vg2nrsops.xml</code> carry LIDs from <code>voyager2_rss_neptune_49xr_raw</code>.
+All of these products are included as secondary members: the reused calib and geometry collections are listed as Secondary in the bundle label, and the reused documents are listed with status S in <code>collection_document.csv</code>. RMS has checked that the reused files are byte-identical across the four Neptune bundles. The reused calib collection still needs to be checked against the archived original in <code>voyager1_rss_jupiter_raw</code>, and the reused documents against their originals: <code>dsn_rsc-11-9p.1982-03-01</code>, <code>rsc-11-9p_unpack</code> and <code>ul0305a</code> in <code>radiosci.documentation</code>, and <code>mission-paper</code> in <code>urn:nasa:pds:voyager:document-voyager</code>. If any of them changes during lien resolution, the updated version will need to be copied into every bundle that includes it. This bundle's own <code>signal_flow</code> document is reused as a secondary member in <code>voyager2_rss_neptune_iodr_raw</code>.
+</li>
+</ul>
+
+
+<p>These known issues will be resolved during lien resolution, along with any other issues raised by the reviewers and deemed reasonable/necessary.
+
+
+<h3>Reviewers' Submitted Comments and Responses</h3>
+
+<!--The responses from the reviewers and data provider are documented in the <a href="./yet-to-be-written_liens_resolved.pdf" target="_blank">lien resolution document</a>.-->
+
+<h3>Review Outcome</h3>
+<!-- TBD-->
+
+<hr>
+<a href="/">Ring-Moon Systems Node Home</a>
+</body>
+</html>
